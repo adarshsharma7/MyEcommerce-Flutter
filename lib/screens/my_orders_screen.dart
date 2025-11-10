@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:my_app/models/orders.dart';
+import 'package:bumpicare/models/orders.dart';
 import '../services/api_service.dart';
+import 'package:bumpicare/widgets/cancel_order_dialog.dart';
+
 
 class MyOrdersScreen extends StatefulWidget {
   const MyOrdersScreen({super.key});
@@ -212,7 +214,14 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                             const SizedBox(height: 10),
                             if (order.status == "Processing")
                               ElevatedButton.icon(
-                                onPressed: () => cancelOrder(order.id),
+                                onPressed: () {
+                                  showCancelOrderDialog(
+                                    context: context,
+                                    onConfirm: () async {
+                                      await cancelOrder(order.id);
+                                    },
+                                  );
+                                },
                                 icon: const Icon(Icons.cancel),
                                 label: const Text("Cancel Order"),
                                 style: ElevatedButton.styleFrom(

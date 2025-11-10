@@ -1,4 +1,4 @@
-package com.example.my_app
+package com.example.bumpicare
 
 import io.flutter.embedding.android.FlutterActivity
 

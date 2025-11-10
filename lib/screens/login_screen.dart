@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:my_app/screens/register_screen.dart';
+import 'package:bumpicare/screens/register_screen.dart';
 import '../services/api_service.dart';
 import '../providers/auth_provider.dart';
 import 'home_screen.dart';

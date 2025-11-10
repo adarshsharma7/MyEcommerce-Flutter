@@ -12,8 +12,8 @@ class ApiService {
   late Dio dio;
   PersistCookieJar? cookieJar;
 
-  // final String baseUrl = "http://192.168.1.2:3000";
-  final String baseUrl = "https://my-ecommerce-one-omega.vercel.app";
+  final String baseUrl = "http://192.168.1.3:3000";
+  // final String baseUrl = "https://my-ecommerce-one-omega.vercel.app";
 
 
   ApiService._internal() {
@@ -168,6 +168,7 @@ class ApiService {
     required String productId,
     required int quantity,
     required String address,
+    required String note,
   }) async {
     return await dio.post(
       "$baseUrl/api/orders/single",
@@ -188,7 +189,7 @@ class ApiService {
   }
 
   // create full cart order (for checkout)
-  Future<Response> createCartOrder({required String address}) async {
+  Future<Response> createCartOrder({required String address,required String note}) async {
     return await dio.post(
       "$baseUrl/api/orders/create",
       data: {

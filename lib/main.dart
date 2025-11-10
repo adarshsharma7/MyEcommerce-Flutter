@@ -1,13 +1,14 @@
+import 'package:bumpicare/screens/splash_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:my_app/screens/SingleProductCheckoutScreen.dart';
-import 'package:my_app/screens/address/add_address_screen.dart';
-import 'package:my_app/screens/checkout_screen.dart';
-import 'package:my_app/screens/my_orders_screen.dart';
+import 'package:bumpicare/screens/SingleProductCheckoutScreen.dart';
+import 'package:bumpicare/screens/address/add_address_screen.dart';
+import 'package:bumpicare/screens/checkout_screen.dart';
+import 'package:bumpicare/screens/my_orders_screen.dart';
+import 'package:bumpicare/theme/colors.dart';
 import 'package:provider/provider.dart';
 import 'providers/auth_provider.dart';
 import 'providers/cart_provider.dart';
 import 'providers/wishlist_provider.dart';
-import 'screens/home_screen.dart';
 import 'screens/cart_screen.dart';
 import 'screens/wishlist_screen.dart';
 import 'screens/product_detail_screen.dart';
@@ -34,12 +35,22 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => WishlistProvider()),
       ],
       child: MaterialApp(
-        title: 'MyEcommerce',
+        title: 'Bumpicare',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(primarySwatch: Colors.indigo),
-        initialRoute: '/',
+        theme: ThemeData(
+          primaryColor: AppColors.primary,
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: AppColors.primary,
+            secondary: AppColors.accent,
+          ),
+          useMaterial3: true,
+          fontFamily: 'Poppins',
+        ),
+
+       home: const SplashScreen(),
+
         routes: {
-          '/': (_) => const HomeScreen(),
+         
           '/cart': (_) => CartScreen(),
           '/wishlist': (_) => WishlistScreen(),
           '/myOrder': (_) => MyOrdersScreen(),
